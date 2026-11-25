@@ -28,7 +28,7 @@ form.addEventListener("submit", async (event) => {
         convertedValue.textContent = "Loading...";
         rateValue.textContent = "";
 
-        const url = `https://api.frankfurter.app/latest?amount=${amount}&from=${from}&to=${to}`;
+        const url = `https://open.er-api.com/v6/latest/${from}`;
         const response = await fetch(url);
 
         if (!response.ok) {
@@ -36,11 +36,16 @@ form.addEventListener("submit", async (event) => {
         }
 
         const data = await response.json();
-        const result = data.rates[to];
-        const unitRate = result / amount;
+        const rate = data.rates[to];
+
+        if (!rate) {
+            throw new Error("Rate not found");
+        }
+
+        const result = amount * rate;
 
         convertedValue.textContent = `${result.toFixed(2)} ${to}`;
-        rateValue.textContent = `1 ${from} = ${unitRate.toFixed(4)} ${to}`;
+        rateValue.textContent = `1 ${from} = ${rate.toFixed(4)} ${to}`;
     } catch (error) {
         convertedValue.textContent = "Error loading rate";
         rateValue.textContent = "";
