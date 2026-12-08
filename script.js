@@ -52,3 +52,16 @@ form.addEventListener("submit", async (event) => {
         console.error(error);
     }
 });
+
+const qrElement = document.getElementById("qrcode");
+
+if (qrElement && typeof QRCode !== "undefined") {
+    new QRCode(qrElement, {
+        text: window.location.href,
+        width: 150,
+        height: 150,
+        colorDark: "#1f2937",
+        colorLight: "#ffffff",
+        correctLevel: QRCode.CorrectLevel.H
+    });
+}
