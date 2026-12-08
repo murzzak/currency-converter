@@ -128,3 +128,114 @@ body {
     display: flex;
     justify-content: center;
 }
+
+
+/* Responsive design */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.wrapper {
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
+}
+
+/* QR section */
+
+.qr-section {
+    width: 100%;
+    padding: 22px;
+    background: #ffffff;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+}
+
+.qr-section h2 {
+    font-size: 18px;
+    color: #1f2937;
+    margin-bottom: 8px;
+}
+
+.qr-section p {
+    color: #6b7280;
+    font-size: 14px;
+    margin-bottom: 16px;
+}
+
+#qrcode {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#qrcode img,
+#qrcode canvas {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Phones */
+
+@media (max-width: 480px) {
+    body {
+        padding: 16px 12px;
+        align-items: flex-start;
+    }
+
+    .wrapper {
+        max-width: 100%;
+        gap: 14px;
+    }
+
+    .converter-card {
+        padding: 24px 18px;
+        border-radius: 14px;
+    }
+
+    .header-currency {
+        font-size: 24px;
+    }
+
+    .request {
+        font-size: 13px;
+    }
+
+    .form-group input,
+    .form-group select {
+        width: 100%;
+        padding: 13px 12px;
+        font-size: 16px;
+    }
+
+    .convert-btn {
+        width: 100%;
+        padding: 14px;
+        font-size: 16px;
+    }
+
+    .qr-section {
+        padding: 18px;
+    }
+
+    #qrcode {
+        display: none;
+    }
+}
+
+@media (max-width: 350px) {
+    .converter-card {
+        padding: 20px 14px;
+    }
+
+    .header-currency {
+        font-size: 21px;
+    }
+}
