@@ -65,3 +65,39 @@ if (qrElement && typeof QRCode !== "undefined") {
         correctLevel: QRCode.CorrectLevel.H
     });
 }
+
+// Theme switcher
+const themeButton = document.createElement("button");
+
+themeButton.textContent = "🌙 Dark theme";
+themeButton.id = "theme-toggle";
+themeButton.type = "button";
+
+document.body.appendChild(themeButton);
+
+// Load saved theme
+if (localStorage.getItem("theme") === "dark") {
+    document.body.classList.add("dark-theme");
+}
+
+function updateThemeButton() {
+    if (document.body.classList.contains("dark-theme")) {
+        themeButton.textContent = "☀️ Light theme";
+    } else {
+        themeButton.textContent = "🌙 Dark theme";
+    }
+}
+
+updateThemeButton();
+
+themeButton.addEventListener("click", function() {
+    document.body.classList.toggle("dark-theme");
+
+    if (document.body.classList.contains("dark-theme")) {
+        localStorage.setItem("theme", "dark");
+    } else {
+        localStorage.setItem("theme", "light");
+    }
+
+    updateThemeButton();
+});
