@@ -21,7 +21,6 @@ form.addEventListener("submit", async (event) => {
     if (from === to) {
         convertedValue.textContent = `${amount.toFixed(2)} ${to}`;
         rateValue.textContent = `1 ${from} = 1 ${to}`;
-        saveConversionHistory(amount, from, to, amount, 1);
         return;
     }
 
@@ -47,7 +46,6 @@ form.addEventListener("submit", async (event) => {
 
         convertedValue.textContent = `${result.toFixed(2)} ${to}`;
         rateValue.textContent = `1 ${from} = ${rate.toFixed(4)} ${to}`;
-        saveConversionHistory(amount, from, to, result, rate);
     } catch (error) {
         convertedValue.textContent = "Error loading rate";
         rateValue.textContent = "";
