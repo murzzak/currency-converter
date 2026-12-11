@@ -239,3 +239,55 @@ body {
         font-size: 21px;
     }
 }
+/* Theme switcher button */
+#theme-toggle {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    background: #2563eb;
+    color: white;
+    font-size: 14px;
+    transition: background 0.3s ease;
+}
+
+#theme-toggle:hover {
+    background: #1d4ed8;
+}
+
+/* Dark theme */
+body {
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+body.dark-theme {
+    background-color: #111827;
+    color: #f9fafb;
+}
+
+body.dark-theme input,
+body.dark-theme select {
+    background-color: #1f2937;
+    color: white;
+    border-color: #4b5563;
+}
+
+body.dark-theme h1,
+body.dark-theme h2,
+body.dark-theme h3,
+body.dark-theme p,
+body.dark-theme label,
+body.dark-theme span {
+    color: #f9fafb;
+}
+
+/* Common card backgrounds */
+body.dark-theme .card,
+body.dark-theme .converter-card,
+body.dark-theme .container {
+    background-color: #1f2937;
+    color: #f9fafb;
+}
