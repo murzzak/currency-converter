@@ -33,7 +33,7 @@ function save(key, value) {
 let conversions = load("conversions");
 let favorites = load("favorites");
 
-// ---------- API ----------
+// Подклчение апи
 async function getRates(base) {
     const response = await fetch(`https://open.er-api.com/v6/latest/${base}`);
     if (!response.ok) throw new Error("Failed to fetch exchange rates");
@@ -42,7 +42,7 @@ async function getRates(base) {
     return data.rates;
 }
 
-// ---------- Favorites ----------
+// Избранные
 function renderCurrencies() {
     // favorite currencies go to the top of both lists
     const codes = Object.keys(CURRENCIES)
